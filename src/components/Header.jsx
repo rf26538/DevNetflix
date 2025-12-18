@@ -1,16 +1,38 @@
-import {auth} from "../utils/firebase";
-import { signOut } from "firebase/auth";
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { auth } from "../utils/firebase";
+import { signOut,onAuthStateChanged } from "firebase/auth";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { addUser, removeUser } from "../redux/slices/userSlice";
 
 const Header = () => {
     const navigate = useNavigate();
     const user = useSelector(store => store.user);
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          const { uid, email, displayName, photoURL } = user;
+          dispatch(
+            addUser({
+              uid: uid,
+              email: email,
+              displayName: displayName,
+              photoURL: photoURL,
+            })
+          );
+          navigate("/Browse");
+        } else {
+          dispatch(removeUser());
+          navigate("/");
+        }
+      });
+    }, []);
 
     const handleSignOut = () => {
-        signOut(auth).then(() => {
-            navigate("/")
-        }).catch((error) => {
+        signOut(auth).then(() => {})
+        .catch((error) => {
             navigate("/error")
         });
     };

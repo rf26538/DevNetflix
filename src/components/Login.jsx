@@ -1,7 +1,6 @@
 import { useState, useRef } from "react";
 import Header from "./Header";
 import { checkValidData } from "../utils/validation";
-import { useNavigate } from "react-router-dom";
 import { auth } from "../utils/firebase";
 import {
   createUserWithEmailAndPassword,
@@ -12,8 +11,6 @@ import {
 const Login = () => {
   const [isSignInFrom, setIsSignInForm] = useState(true);
   const [error, setError] = useState(false);
-
-  const navigate = useNavigate();
 
   const email = useRef(null);
   const password = useRef(null);
@@ -43,7 +40,6 @@ const Login = () => {
           updateProfile(user, {
             displayName: name.current.value, photoURL: "https://i0.wp.com/picjumbo.com/wp-content/uploads/tiger-eyes-looking-from-the-bushes-free-image.jpeg?h=800&quality=80"
           }).then(() => {
-            navigate("/Browse");
           }).catch((error) => {
             setError(error.message);
           });
@@ -62,7 +58,6 @@ const Login = () => {
         .then((userCredential) => {
           const user = userCredential.user;
           console.log(user);
-          navigate("/Browse");
         })
         .catch((error) => {
           const errorCode = error.code;
