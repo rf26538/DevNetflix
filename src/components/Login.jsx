@@ -1,11 +1,64 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Header from "./Header";
+import { checkValidData } from "../utils/validation";
+import { auth } from "../utils/firebase";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 
 const Login = () => {
   const [isSignInFrom, setIsSignInForm] = useState(true);
+  const [error, setError] = useState(false);
+
+  const email = useRef(null);
+  const password = useRef(null);
+  const name = useRef(null);
 
   const toggaleSignInForm = () => {
     setIsSignInForm(!isSignInFrom);
+  };
+
+  const handleButtonClick = () => {
+    const msg = checkValidData(
+      email.current.value,
+      password.current.value,
+      isSignInFrom ? undefined : name.current.value
+    );
+    setError(msg);
+    if (msg) return;
+
+    if (!isSignInFrom) {
+      createUserWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
+          console.log(user);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setError(errorCode + "-" + errorMessage);
+        });
+    } else {
+      signInWithEmailAndPassword( 
+        auth,
+        email.current.value,
+        password.current.value
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
+          console.log(user);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setError(errorCode + "-" + errorMessage);
+        });
+    }
   };
   return (
     <div className="relative w-full h-screen">
@@ -17,13 +70,17 @@ const Login = () => {
           className="h-full w-full object-cover"
         />
       </div>
-      <form className="absolute z-10 w-96 p-8 bg-black/70 rounded-lg text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+      <form
+        onSubmit={(e) => e.preventDefault()}
+        className="absolute z-10 w-96 p-8 bg-black/70 rounded-lg text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      >
         <h1 className="font-bold text-3xl mb-6">
           {isSignInFrom ? "Sign In" : "Sign Up"}
         </h1>
 
         {!isSignInFrom && (
           <input
+            ref={name}
             type="text"
             name="name"
             placeholder="Full Name"
@@ -32,6 +89,7 @@ const Login = () => {
         )}
 
         <input
+          ref={email}
           type="text"
           name="email"
           placeholder="Email"
@@ -39,13 +97,18 @@ const Login = () => {
         />
 
         <input
+          ref={password}
           type="password"
           name="password"
           placeholder="Password"
           className="p-2 my-3 w-full bg-gray-800 rounded-md"
         />
+        <p className="text-red-500 font-bold text-xs">{error}</p>
 
-        <button className="p-2 mt-6 bg-red-700 rounded-lg w-full font-semibold">
+        <button
+          className="p-2 mt-6 bg-red-700 rounded-lg w-full font-semibold"
+          onClick={handleButtonClick}
+        >
           {isSignInFrom ? "Sign In" : "Sign Up"}
         </button>
 
