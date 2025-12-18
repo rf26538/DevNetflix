@@ -8,6 +8,8 @@ import {
   updateProfile
 } from "firebase/auth";
 
+import {NETFLIX_BG, PHOTO_URL} from "../utils/constants"
+
 const Login = () => {
   const [isSignInFrom, setIsSignInForm] = useState(true);
   const [error, setError] = useState(false);
@@ -38,7 +40,7 @@ const Login = () => {
         .then((userCredential) => {
           const user = userCredential.user;
           updateProfile(user, {
-            displayName: name.current.value, photoURL: "https://i0.wp.com/picjumbo.com/wp-content/uploads/tiger-eyes-looking-from-the-bushes-free-image.jpeg?h=800&quality=80"
+            displayName: name.current.value, photoURL: PHOTO_URL
           }).then(() => {
           }).catch((error) => {
             setError(error.message);
@@ -71,7 +73,7 @@ const Login = () => {
       <Header />
       <div className="absolute inset-0 -z-10">
         <img
-          src="https://assets.nflxext.com/ffe/siteui/vlv3/5bbd5406-7b54-42cd-845d-2d5ec7380bff/web/IN-en-20251103-TRIFECTA-perspective_a5e70090-74e0-4244-b0ce-28aae6b063e3_medium.jpg"
+          src={ NETFLIX_BG }
           alt="bg"
           className="h-full w-full object-cover"
         />
