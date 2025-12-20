@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Disable horizontal scrolling everywhere */
+body, html, #root {
+  overflow-x: hidden !important;
+}
+
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+
+
 @keyframes zoomOut {
     from { transform: scale(1.35); }
     to   { transform: scale(1.15); }

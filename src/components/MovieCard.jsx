@@ -1,8 +1,10 @@
-import React from 'react'
+import { IMG_CDN_URL } from "../utils/constants"
 
-const MovieCard = () => {
+const MovieCard = ({posterPath}) => {
   return (
-    <div>MovieCard</div>
+    <div className="w-40 rounded-md cursor-pointer">
+      <img alt="movie-poster" src={ IMG_CDN_URL + posterPath}/>
+    </div>
   )
 }
 

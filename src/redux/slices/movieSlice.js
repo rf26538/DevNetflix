@@ -3,9 +3,9 @@ import { createSlice } from "@reduxjs/toolkit";
 const movieSlice = createSlice({
     name : "movies",
     initialState : {
-        nowPlayingMovies : null,
-        trailerVideo : null,
-        movieLogo : null,
+        nowPlayingMovies: [],
+        trailerVideo: null,
+        movieLogo: null,
     },
     reducers : {
         addNowPlayingMovie : (state, action) => {
