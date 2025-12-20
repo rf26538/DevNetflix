@@ -1,9 +1,18 @@
+import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import Header from "./Header";
-const Browse = () => {
-    return <div>
-        <Header />
-    </div>
+import MainContainer from "./MainContainer";
+import SecondaryContainer from "./SecondaryContainer";
 
-}
+const Browse = () => {
+  useNowPlayingMovies();
+
+  return (
+    <div>
+      <Header />
+      <MainContainer />
+      <SecondaryContainer />
+    </div>
+  );
+};
 
 export default Browse;

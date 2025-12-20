@@ -41,7 +41,7 @@ const Header = () => {
     };
 
   return (
-    <div className="absolute px-8 py-2 bg-linear-to-b from-black w-screen flex justify-between">
+    <div className="absolute top-0 left-0 w-full z-20 bg-linear-to-b from-black flex justify-between">
       <img
         className="w-44"
         src={ NETFLIX_LOGO }
