@@ -8,7 +8,7 @@ import { NETFLIX_LOGO } from "../utils/constants"
 
 const Header = () => {
     const navigate = useNavigate();
-    const user = useSelector(store => store.user);
+    const user = useSelector(store => store.users);
     const dispatch = useDispatch();
 
     useEffect(() => {

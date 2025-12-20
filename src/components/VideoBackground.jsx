@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 
 const VideoBackground = ({ movieId }) => {
 
-  const trailerVideo = useSelector(store => store.movie?.trailerVideo);
+  const trailerVideo = useSelector(store => store.movies?.trailerVideo);
   useMovieTrailer(movieId);
   const id = trailerVideo?.key;
 

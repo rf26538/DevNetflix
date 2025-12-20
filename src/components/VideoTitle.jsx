@@ -2,7 +2,7 @@ import { useSelector } from 'react-redux';
 import useMovieLogo from '../hooks/useMovieLogo';
 
 const VideoTitle = ({title, overview, movieId}) => {
-  const logo = useSelector(store => store.movie?.movieLogo?.file_path);
+  const logo = useSelector(store => store.movies?.movieLogo?.file_path);
   useMovieLogo(movieId);
 
   return (
