@@ -11,8 +11,8 @@ const SecondaryContainer = () => {
         className="w-screen -mt-52 relative z-20 p-10"
       >
         <MovieList title={"Now Playing"} movies={movies.nowPlayingMovies} />
+        <MovieList title={"Popular"} movies={movies.popularMovies} />
         <MovieList title={"Trending"} movies={movies.nowPlayingMovies} />
-        <MovieList title={"Popular"} movies={movies.nowPlayingMovies} />
         <MovieList title={"Upcoming"} movies={movies.nowPlayingMovies} />
         <MovieList title={"Horrer"} movies={movies.nowPlayingMovies} />
         <MovieList title={"Si/Fi"} movies={movies.nowPlayingMovies} />

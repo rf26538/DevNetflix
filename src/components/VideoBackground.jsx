@@ -12,7 +12,7 @@ const VideoBackground = ({ movieId }) => {
       className="
         w-screen 
         aspect-9/16 sm:aspect-4/3 
-        md:aspect-video lg:aspect-21/9 
+        md:aspect-video lg:aspect-18/9 
         relative overflow-hidden
       "
     >

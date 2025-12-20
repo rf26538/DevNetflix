@@ -24,6 +24,6 @@ const movieSlice = createSlice({
     }
 });
 
-export const { addNowPlayingMovies, addTrailerVideo, addMovieLogo, popularMovies } = movieSlice.actions;
+export const { addNowPlayingMovies, addTrailerVideo, addMovieLogo, addPopularMovies } = movieSlice.actions;
 
 export default movieSlice.reducer; 

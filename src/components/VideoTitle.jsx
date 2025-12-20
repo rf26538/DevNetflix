@@ -3,6 +3,11 @@ import useMovieLogo from "../hooks/useMovieLogo";
 
 const VideoTitle = ({ title, overview, movieId }) => {
   const logo = useSelector((store) => store.movies?.movieLogo?.file_path);
+
+  const shortOverview = overview?.length > 150 
+  ? overview.slice(0, 150) + "..." 
+  : overview;
+
   useMovieLogo(movieId);
 
   return (
@@ -37,14 +42,17 @@ const VideoTitle = ({ title, overview, movieId }) => {
         </h1>
       )}
 
-      <p
-        className="py-2 sm:py-3 md:py-4 lg:py-5
+<p
+  className="
+    py-2 sm:py-3 md:py-4 lg:py-5
     text-[10px] sm:text-xs md:text-base lg:text-lg
     w-full md:w-1/2 lg:w-1/3
+    line-clamp-3
   "
-      >
-        {overview}
-      </p>
+>
+  {shortOverview}
+</p>
+
 
       <div className="flex gap-2 sm:gap-3 md:gap-4 mt-3 sm:mt-4 lg:mt-6">
         <button
