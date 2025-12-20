@@ -13,7 +13,7 @@ const MainContainer = () => {
 
     return (
         <div className="relative">
-            <VideoTitle title={original_title} overview={overview} />
+            <VideoTitle title={original_title} overview={overview} movieId={id}/>
             <VideoBackground movieId={id}/>
         </div>
     )

@@ -41,26 +41,29 @@ const Header = () => {
     };
 
   return (
-    <div className="absolute top-0 left-0 w-full z-20 bg-linear-to-b from-black flex justify-between">
+    <div className="absolute top-0 left-0 w-full z-30 
+    bg-linear-to-b from-black/80 to-transparent p-4 flex justify-between">
       <img
         className="w-44"
         src={ NETFLIX_LOGO }
         alt="logo"
       />
       {user && (
-        <div className="flex p-2">
-          <img
-            src={user.photoURL}
-            alt="usericon"
-            className="w-10 h-10 rounded-md"
-          />
-          <button
-            onClick={handleSignOut}
-            className="font-bold text-white cursor-pointer"
-          >
-            (Sign Out)
-          </button>
-        </div>
+        <div className="flex items-center gap-4 pr-8">
+        <img
+          src={user.photoURL}
+          alt="profile"
+          className="w-10 h-10 rounded cursor-pointer"
+        />
+      
+        <button
+          onClick={handleSignOut}
+          className="text-sm font-semibold text-white hover:underline"
+        >
+          Sign Out
+        </button>
+      </div>
+      
       )
 
       }
