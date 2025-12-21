@@ -19,3 +19,5 @@ export const SUPPORTED_LANG = [
   { identifier: "hindi", name: "Hindi" },
   { identifier: "spanish", name: "Spanish" }
 ]
+
+export const GROQAI_KEY = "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";
