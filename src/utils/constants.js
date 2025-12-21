@@ -19,3 +19,5 @@ export const SUPPORTED_LANG = [
   { identifier: "hindi", name: "Hindi" },
   { identifier: "spanish", name: "Spanish" }
 ]
+
+export const GROQAI_KEY = import.meta.env.VITE_GROQAI_KEY;
