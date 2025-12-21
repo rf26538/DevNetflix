@@ -8,7 +8,7 @@ export const API_OPTIONS = {
   method: 'GET',
   headers: {
     accept: 'application/json',
-    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZGJlNTA3ZDhkMWM1ZjE2NDgzNmU3YjEzNDY5MDA1NCIsIm5iZiI6MTc2NjA2MDg0MC42NDEsInN1YiI6IjY5NDNmMzI4MGZkYWVlYWRmN2RlYzQxYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.fpS4asKRmPGY9doCa1MCLz9BK5mXupPlvIDDtcU2faU'
+    Authorization: 'Bearer ' + import.meta.env.VITE_TMDB_KEY
   }
 };
 
@@ -20,4 +20,4 @@ export const SUPPORTED_LANG = [
   { identifier: "spanish", name: "Spanish" }
 ]
 
-export const GROQAI_KEY = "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";
+export const GROQAI_KEY = import.meta.env.VITE_GROQAI_KEY;
