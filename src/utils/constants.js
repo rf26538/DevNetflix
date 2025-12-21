@@ -5,11 +5,17 @@ export const NETFLIX_BG = "https://assets.nflxext.com/ffe/siteui/vlv3/5bbd5406-7
 export const PHOTO_URL = "https://i0.wp.com/picjumbo.com/wp-content/uploads/tiger-eyes-looking-from-the-bushes-free-image.jpeg?h=800&quality=80";
 
 export const API_OPTIONS = {
-    method: 'GET',
-    headers: {
-      accept: 'application/json',
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZGJlNTA3ZDhkMWM1ZjE2NDgzNmU3YjEzNDY5MDA1NCIsIm5iZiI6MTc2NjA2MDg0MC42NDEsInN1YiI6IjY5NDNmMzI4MGZkYWVlYWRmN2RlYzQxYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.fpS4asKRmPGY9doCa1MCLz9BK5mXupPlvIDDtcU2faU'
-    }
+  method: 'GET',
+  headers: {
+    accept: 'application/json',
+    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2ZGJlNTA3ZDhkMWM1ZjE2NDgzNmU3YjEzNDY5MDA1NCIsIm5iZiI6MTc2NjA2MDg0MC42NDEsInN1YiI6IjY5NDNmMzI4MGZkYWVlYWRmN2RlYzQxYSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.fpS4asKRmPGY9doCa1MCLz9BK5mXupPlvIDDtcU2faU'
+  }
 };
 
-export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500"
+export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
+
+export const SUPPORTED_LANG = [
+  { identifier: "en", name: "English" }, 
+  { identifier: "hindi", name: "Hindi" },
+  { identifier: "spanish", name: "Spanish" }
+]
