@@ -1,8 +1,7 @@
 import Groq from 'groq-sdk';
-import { GROQAI_KEY } from './constants';
 
 const groqai = new Groq({
-  apiKey: GROQAI_KEY,
+  apiKey: import.meta.env.VITE_GROQAI_KEY,
   dangerouslyAllowBrowser: true
 });
 
